@@ -109,7 +109,7 @@ const HELP_NARRATION = {
 
 export default function HomePage() {
   const { session, profile } = useAuth();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
 
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [audioMessage, setAudioMessage] = useState('');
@@ -194,22 +194,23 @@ export default function HomePage() {
         {/* HERO SECTION */}
         <section
           id="home"
-          className="bg-gradient-to-br from-civic-50 via-white to-leaf-50"
+          className="home-hero"
         >
-          <div className="mx-auto grid min-h-[420px] max-w-7xl items-center gap-8 px-4 pb-10 pt-28 sm:px-6 sm:pb-12 sm:pt-32 lg:grid-cols-2 lg:gap-12">
+          <div className="mx-auto grid min-h-[520px] max-w-7xl items-center gap-8 px-4 pb-12 pt-28 sm:px-6 sm:pb-14 sm:pt-32 lg:grid-cols-2 lg:gap-12">
 
             <div className="max-w-xl">
-              <h1 className="font-display text-4xl font-extrabold leading-tight tracking-tight text-civic-800 sm:text-5xl">
+              <span className="eyebrow inline-flex rounded-full border border-leaf-100 bg-white/75 px-4 py-2 shadow-sm">Community-led village progress</span>
+              <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-civic-900 sm:text-5xl lg:text-6xl">
                 Let’s Make Our Village Better!
               </h1>
 
-              <p className="mt-4 max-w-lg text-lg leading-relaxed text-slate-700">
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">
                 Report problems, get help and improve your village together.
               </p>
 
               <Link
                 to={getStartedRoute}
-                className="mt-6 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-civic-700 px-7 py-3 text-lg font-bold text-white shadow-sm transition hover:bg-civic-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-civic-200"
+                className="btn-primary mt-7 min-h-14 px-7 py-3 text-base shadow-lg shadow-civic-700/15 sm:text-lg"
               >
                 Get Started
                 <ArrowRight aria-hidden="true" className="h-5 w-5" />
@@ -217,7 +218,7 @@ export default function HomePage() {
             </div>
 
             <div aria-hidden="true" className="flex justify-center">
-              <div className="relative flex h-60 w-60 items-end justify-center overflow-hidden rounded-full bg-sky-100 sm:h-72 sm:w-72">
+              <div className="relative flex h-64 w-64 items-end justify-center overflow-hidden rounded-full border-[10px] border-white/80 bg-gradient-to-b from-sky-100 to-emerald-100 shadow-[0_28px_70px_rgba(18,59,99,0.16)] sm:h-[23rem] sm:w-[23rem]">
 
                 <div className="absolute left-5 top-8 h-12 w-12 rounded-full bg-sun-500" />
 
@@ -258,6 +259,57 @@ export default function HomePage() {
 
                 <HandHeart className="absolute bottom-5 right-7 h-9 w-9 text-leaf-700" />
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="stakeholders" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16">
+          <div className="mx-auto mb-8 max-w-2xl text-center">
+            <span className="eyebrow">{t('One platform, every community voice')}</span>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-civic-900 sm:text-4xl">
+              {t('Built for people who make villages stronger')}
+            </h2>
+            <p className="mt-3 text-slate-600">{t('A shared space to raise local needs, coordinate action and see progress clearly.')}</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            {([
+              { title: 'Citizens', description: 'Report local concerns, follow updates and take part in community initiatives.', icon: Users, tone: 'bg-civic-50 text-civic-700' },
+              { title: 'Panchayat officials', description: 'Review reports, coordinate resolutions and guide community proposals.', icon: Landmark, tone: 'bg-emerald-50 text-emerald-700' },
+              { title: 'NGOs & partners', description: 'Discover approved projects and offer transparent community support.', icon: Handshake, tone: 'bg-amber-50 text-amber-700' },
+              { title: 'Administrators', description: 'Verify eligible accounts and help keep access and participation accountable.', icon: Shield, tone: 'bg-violet-50 text-violet-700' },
+            ] as const).map(({ title, description, icon: Icon, tone }) => (
+              <article key={title} className="card card-interactive p-5 sm:p-6">
+                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tone}`}>
+                  <Icon aria-hidden="true" className="h-6 w-6" />
+                </span>
+                <h3 className="mt-4 font-display text-lg font-bold text-civic-800">{t(title)}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{t(description)}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="how-it-works" className="border-y border-civic-100 bg-white">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16">
+            <div className="mx-auto mb-9 max-w-2xl text-center">
+              <span className="eyebrow">{t('A clear path from idea to action')}</span>
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-civic-900 sm:text-4xl">{t('How CivicNexus works')}</h2>
+            </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              {([
+                { number: '01', title: 'Raise a concern or idea', description: 'Citizens share a local grievance or propose an initiative with helpful details.', icon: ClipboardCheck },
+                { number: '02', title: 'Review and collaborate', description: 'Panchayat teams review submissions while residents and partners find ways to contribute.', icon: Handshake },
+                { number: '03', title: 'Follow visible progress', description: 'Updates and participation records make next steps easier to understand.', icon: Activity },
+              ] as const).map(({ number, title, description, icon: Icon }) => (
+                <article key={number} className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#FAFCFE] p-6 sm:p-7">
+                  <div className="flex items-center justify-between">
+                    <span className="font-display text-sm font-extrabold tracking-[0.18em] text-leaf-600">{number}</span>
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-civic-700 shadow-sm"><Icon aria-hidden="true" className="h-5 w-5" /></span>
+                  </div>
+                  <h3 className="mt-5 font-display text-lg font-bold text-civic-800">{t(title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{t(description)}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>

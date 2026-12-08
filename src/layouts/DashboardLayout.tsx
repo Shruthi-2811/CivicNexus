@@ -61,24 +61,24 @@ export function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F8FC]">
-      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-[#F5F7FB]">
+      <header className="sticky top-0 z-40 border-b border-white/70 bg-white/90 shadow-[0_4px_18px_rgba(18,59,99,0.045)] backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
             <button
-              className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden"
+              className="rounded-xl p-2 text-slate-500 transition hover:bg-civic-50 hover:text-civic-700 lg:hidden"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle navigation menu"
             >
               <LayoutDashboard className="h-5 w-5" />
             </button>
             <NavLink to="/" className="flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-civic-700 text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-civic-700 to-leaf-500 text-white shadow-sm">
                 <Landmark className="h-5 w-5" />
               </span>
-              <span className="hidden font-display text-lg font-bold text-civic-700 sm:block">CivicNexus</span>
+              <span className="hidden font-display text-lg font-extrabold tracking-tight text-civic-800 sm:block">CivicNexus</span>
             </NavLink>
-            <span className="hidden text-sm font-medium text-slate-400 md:block">/ {title}</span>
+            <span className="hidden rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-500 md:block">{title}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -86,18 +86,18 @@ export function DashboardLayout({
             <div className="relative">
               <button
                 onClick={() => setOpen(!open)}
-                className="relative rounded-lg p-2 text-slate-500 hover:bg-slate-100"
+                className="relative rounded-xl p-2 text-slate-500 transition hover:bg-civic-50 hover:text-civic-700"
                 aria-label="Notifications"
               >
                 <Bell className="h-5 w-5" />
                 {unread.length > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-berry-500 text-[10px] font-bold text-white">
+                  <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-berry-500 px-1 text-[10px] font-bold text-white ring-2 ring-white">
                     {unread.length}
                   </span>
                 )}
               </button>
               {open && (
-                <div className="absolute right-0 mt-2 w-80 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
+                <div className="absolute right-0 mt-3 w-80 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
                   <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
                     <p className="text-sm font-semibold text-slate-700">Notifications</p>
                     {unread.length > 0 && (
@@ -131,7 +131,7 @@ export function DashboardLayout({
                 {profile?.verification_status === 'pending' ? ' · pending review' : ''}
               </p>
             </div>
-            <button onClick={handleSignOut} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100" aria-label="Log out">
+            <button onClick={handleSignOut} className="rounded-xl p-2 text-slate-500 transition hover:bg-berry-50 hover:text-berry-600" aria-label="Log out">
               <LogOut className="h-5 w-5" />
             </button>
           </div>
@@ -139,12 +139,20 @@ export function DashboardLayout({
       </header>
 
       <div className="mx-auto flex max-w-7xl">
+        {menuOpen && (
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            className="fixed inset-0 z-20 bg-civic-900/25 backdrop-blur-[2px] lg:hidden"
+            onClick={() => setMenuOpen(false)}
+          />
+        )}
         <aside
-          className={`fixed inset-y-0 left-0 z-30 mt-16 w-64 shrink-0 overflow-y-auto border-r border-slate-200 bg-white px-4 py-6 transition-transform lg:sticky lg:top-16 lg:mt-0 lg:h-[calc(100vh-4rem)] lg:translate-x-0 ${
+          className={`fixed inset-y-0 left-0 z-30 mt-16 w-72 shrink-0 overflow-y-auto border-r border-slate-200/80 bg-white px-4 py-6 transition-transform duration-300 lg:sticky lg:top-16 lg:mt-0 lg:h-[calc(100vh-4rem)] lg:translate-x-0 ${
             menuOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
         >
-          <nav className="space-y-1">
+          <nav className="space-y-1.5">
             {nav.map((item) => (
               <NavLink
                 key={item.to}
@@ -152,8 +160,8 @@ export function DashboardLayout({
                 end={item.end}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                    isActive ? 'bg-civic-700 text-white' : 'text-slate-600 hover:bg-civic-50 hover:text-civic-700'
+                  `flex items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-semibold transition-all ${
+                    isActive ? 'bg-gradient-to-r from-civic-700 to-civic-600 text-white shadow-md shadow-civic-700/15' : 'text-slate-600 hover:translate-x-0.5 hover:bg-civic-50 hover:text-civic-700'
                   }`
                 }
               >
@@ -163,7 +171,7 @@ export function DashboardLayout({
             ))}
             <button
               onClick={handleSignOut}
-              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-berry-50 hover:text-berry-500"
+              className="flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-berry-50 hover:text-berry-500"
             >
               <LogOut className="h-4 w-4" />
               Logout
@@ -171,7 +179,7 @@ export function DashboardLayout({
           </nav>
         </aside>
 
-        <main className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-8">{children}</main>
+        <main className="min-w-0 flex-1 bg-[radial-gradient(ellipse_at_top_right,rgba(22,139,117,0.035),transparent_32%)] px-4 py-7 sm:px-6 sm:py-8 lg:px-8">{children}</main>
       </div>
     </div>
   );
@@ -179,10 +187,10 @@ export function DashboardLayout({
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
       <div>
-        <h1 className="font-display text-2xl font-bold text-civic-700">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-slate-500">{subtitle}</p>}
+        <h1 className="font-display text-2xl font-extrabold tracking-tight text-civic-800 sm:text-3xl">{title}</h1>
+        {subtitle && <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-500">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -191,13 +199,14 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
 
 export function StatCard({ label, value, icon }: { label: string; value: string | number; icon: ReactNode }) {
   return (
-    <div className="card flex items-center gap-4 p-5">
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-civic-50 text-civic-600">
+    <div className="card card-interactive relative flex min-w-0 items-center gap-4 overflow-hidden p-4 sm:p-5">
+      <div className="absolute right-0 top-0 h-20 w-20 -translate-y-1/3 translate-x-1/3 rounded-full bg-leaf-50/80" />
+      <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-civic-50 to-[#e6f4ed] text-civic-700">
         {icon}
       </div>
-      <div>
-        <p className="text-2xl font-bold text-slate-800">{value}</p>
-        <p className="text-xs font-medium text-slate-500">{label}</p>
+      <div className="relative min-w-0">
+        <p className="font-display text-2xl font-extrabold tracking-tight text-civic-800">{value}</p>
+        <p className="mt-0.5 text-xs font-semibold leading-snug text-slate-500">{label}</p>
       </div>
     </div>
   );
