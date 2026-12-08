@@ -8,6 +8,8 @@ import { ROLE_LABELS, type Role } from '@/types';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { StatCard } from '@/layouts/DashboardLayout';
 import { useLanguage } from '@/i18n/LanguageContext';
+import DashboardHero from '@/components/DashboardHero';
+import platformAdmin from '@/assets/platform-admin.svg';
 
 type AdminUser = {
   id: string;
@@ -102,33 +104,29 @@ export default function AdminDashboard() {
       </header>
 
       <section className="mx-auto max-w-7xl px-4 py-7 sm:px-6 sm:py-9">
-        <div className="mb-7 overflow-hidden rounded-3xl bg-gradient-to-br from-civic-800 via-civic-700 to-[#168B75] px-6 py-7 text-white shadow-lg shadow-civic-900/10 sm:px-9 sm:py-9">
-          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-100">{t('Platform administration')}</p>
-              <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Pending account requests</h1>
-              <p className="mt-2 text-sm leading-relaxed text-white/75">Verify Panchayat and NGO accounts before they can use role-restricted features.</p>
-            </div>
-            <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur">
-              <p className="text-xs font-medium text-white/70">{t('Account directory')}</p>
-              <p className="mt-1 font-display text-xl font-bold">{accounts.length} <span className="text-sm font-medium text-white/70">{t('latest records')}</span></p>
-            </div>
-          </div>
-        </div>
+        <DashboardHero
+          variant="admin"
+          eyebrow={t('Platform administration')}
+          title={t('Pending account requests')}
+          subtitle="Verify Panchayat and NGO accounts before they can use role-restricted features."
+          image={platformAdmin}
+          imageAlt="An administrator checking account records and verifying a profile"
+          fallbackIcon={ShieldCheck}
+        />
         <div className="mb-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard label={t('Latest 200 accounts')} value={accounts.length} icon={<Users className="h-5 w-5" />} />
-          <StatCard label={t('Pending verification')} value={users.length} icon={<ShieldCheck className="h-5 w-5" />} />
-          <StatCard label={t('Verified accounts in directory')} value={verifiedAccounts} icon={<CheckCircle2 className="h-5 w-5" />} />
-          <StatCard label={t('NGO / CSR accounts')} value={roleCounts.ngo} icon={<Building2 className="h-5 w-5" />} />
+          <StatCard label={t('Latest 200 accounts')} value={loading ? '—' : accounts.length} icon={<Users className="h-5 w-5" />} />
+          <StatCard label={t('Pending verification')} value={loading ? '—' : users.length} icon={<ShieldCheck className="h-5 w-5" />} />
+          <StatCard label={t('Verified accounts in directory')} value={loading ? '—' : verifiedAccounts} icon={<CheckCircle2 className="h-5 w-5" />} />
+          <StatCard label={t('NGO / CSR accounts')} value={loading ? '—' : roleCounts.ngo} icon={<Building2 className="h-5 w-5" />} />
         </div>
 
-        <div className="mb-8 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        {!loading && <div className="mb-8 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <span className="mr-1 text-xs font-bold uppercase tracking-wide text-slate-500">{t('Recent account roles')}</span>
           <span className="rounded-full bg-civic-50 px-3 py-1.5 text-xs font-semibold text-civic-700">{t('Citizens')} · {roleCounts.citizen}</span>
           <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700">{t('Panchayat officials')} · {roleCounts.official}</span>
           <span className="rounded-full bg-violet-50 px-3 py-1.5 text-xs font-semibold text-violet-700">{t('Administrators')} · {roleCounts.admin}</span>
           <span className="ml-auto text-xs text-slate-400">{t('Role totals reflect the latest 200 directory records.')}</span>
-        </div>
+        </div>}
         {error && <div className="mt-5"><Alert tone="error">{error}</Alert></div>}
         {message && <div className="mt-5"><Alert tone="success">{message}</Alert></div>}
         {loading ? <div className="py-12"><Spinner label="Loading account requests…" /></div> : users.length === 0 ? (

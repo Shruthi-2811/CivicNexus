@@ -37,6 +37,12 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { Alert } from '@/components/ui';
 import { apiGet } from '@/services/api';
 import { formatDate } from '@/lib/format';
+import IllustrationImage from '@/components/IllustrationImage';
+import villageCommunity from '@/assets/village-community.svg';
+import citizenParticipation from '@/assets/citizen-participation.svg';
+import panchayatHall from '@/assets/panchayat-hall.svg';
+import ngoVolunteers from '@/assets/ngo-volunteers.svg';
+import communityPlanning from '@/assets/community-planning.svg';
 
 type PublicOverview = {
   statistics: {
@@ -217,47 +223,19 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div aria-hidden="true" className="flex justify-center">
-              <div className="relative flex h-64 w-64 items-end justify-center overflow-hidden rounded-full border-[10px] border-white/80 bg-gradient-to-b from-sky-100 to-emerald-100 shadow-[0_28px_70px_rgba(18,59,99,0.16)] sm:h-[23rem] sm:w-[23rem]">
-
-                <div className="absolute left-5 top-8 h-12 w-12 rounded-full bg-sun-500" />
-
-                <div className="absolute bottom-0 left-0 h-28 w-48 rounded-tr-[100%] bg-leaf-500" />
-
-                <div className="absolute bottom-0 right-0 h-36 w-48 rounded-tl-[100%] bg-leaf-100" />
-
-                <div className="relative mb-10 flex h-32 w-36 flex-col items-center rounded-t-[2.5rem] bg-white shadow-md sm:mb-12 sm:h-36 sm:w-40">
-
-                  <div
-                    className="absolute -top-8 h-0 w-0"
-                    style={{
-                      borderLeft: '5rem solid transparent',
-                      borderRight: '5rem solid transparent',
-                      borderBottom: '2.5rem solid #D9534F',
-                    }}
-                  />
-
-                  <div className="mt-5 flex gap-6">
-                    <span className="h-5 w-5 rounded-sm bg-sky-300" />
-                    <span className="h-5 w-5 rounded-sm bg-sky-300" />
-                  </div>
-
-                  <span className="mt-4 h-12 w-8 rounded-t-lg bg-sun-500" />
-                </div>
-
-                <div className="absolute bottom-7 left-7 flex items-end gap-2">
-                  <span className="flex flex-col items-center">
-                    <span className="h-4 w-4 rounded-full bg-sun-500" />
-                    <span className="h-9 w-6 rounded-t-full bg-berry-500" />
-                  </span>
-
-                  <span className="flex flex-col items-center">
-                    <span className="h-5 w-5 rounded-full bg-sky-200" />
-                    <span className="h-11 w-7 rounded-t-full bg-sky-500" />
-                  </span>
-                </div>
-
-                <HandHeart className="absolute bottom-5 right-7 h-9 w-9 text-leaf-700" />
+            <div className="relative mx-auto w-full max-w-[540px]">
+              <IllustrationImage
+                src={villageCommunity}
+                alt="Illustration of villagers, homes, a village road, trees and a waterway"
+                className="aspect-[24/17] w-full rounded-[2rem] border-8 border-white/80 object-cover shadow-[0_28px_70px_rgba(18,59,99,0.16)]"
+                fallbackIcon={HandHeart}
+                priority
+              />
+              <div className="absolute -bottom-4 left-4 flex items-center gap-2 rounded-2xl border border-white/80 bg-white/95 px-4 py-3 text-sm font-bold text-civic-800 shadow-lg sm:left-8">
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-leaf-50 text-leaf-700">
+                  <HandHeart aria-hidden="true" className="h-4 w-4" />
+                </span>
+                {t('Community action, together')}
               </div>
             </div>
           </div>
@@ -273,17 +251,30 @@ export default function HomePage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {([
-              { title: 'Citizens', description: 'Report local concerns, follow updates and take part in community initiatives.', icon: Users, tone: 'bg-civic-50 text-civic-700' },
-              { title: 'Panchayat officials', description: 'Review reports, coordinate resolutions and guide community proposals.', icon: Landmark, tone: 'bg-emerald-50 text-emerald-700' },
-              { title: 'NGOs & partners', description: 'Discover approved projects and offer transparent community support.', icon: Handshake, tone: 'bg-amber-50 text-amber-700' },
-              { title: 'Administrators', description: 'Verify eligible accounts and help keep access and participation accountable.', icon: Shield, tone: 'bg-violet-50 text-violet-700' },
-            ] as const).map(({ title, description, icon: Icon, tone }) => (
-              <article key={title} className="card card-interactive p-5 sm:p-6">
-                <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tone}`}>
-                  <Icon aria-hidden="true" className="h-6 w-6" />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-civic-800">{t(title)}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{t(description)}</p>
+              { title: 'Citizens', description: 'Report local concerns, follow updates and take part in community initiatives.', icon: Users, tone: 'bg-civic-50 text-civic-700', image: citizenParticipation, alt: 'A resident reporting a local issue and taking part in village life' },
+              { title: 'Panchayat officials', description: 'Review reports, coordinate resolutions and guide community proposals.', icon: Landmark, tone: 'bg-emerald-50 text-emerald-700', image: panchayatHall, alt: 'A Panchayat hall where local officials meet residents' },
+              { title: 'NGOs & partners', description: 'Discover approved projects and offer transparent community support.', icon: Handshake, tone: 'bg-amber-50 text-amber-700', image: ngoVolunteers, alt: 'Community volunteers working together to plant a tree' },
+              { title: 'Administrators', description: 'Verify eligible accounts and help keep access and participation accountable.', icon: Shield, tone: 'bg-violet-50 text-violet-700', image: null, alt: '' },
+            ] as const).map(({ title, description, icon: Icon, tone, image, alt }) => (
+              <article key={title} className="card card-interactive overflow-hidden">
+                {image ? (
+                  <IllustrationImage
+                    src={image}
+                    alt={alt}
+                    className="aspect-[16/10] w-full object-cover"
+                    fallbackIcon={Icon}
+                  />
+                ) : (
+                  <div className="flex aspect-[16/10] items-center justify-center bg-gradient-to-br from-violet-50 via-white to-civic-50">
+                    <span className={`flex h-20 w-20 items-center justify-center rounded-3xl ${tone}`}>
+                      <Icon aria-hidden="true" className="h-10 w-10" />
+                    </span>
+                  </div>
+                )}
+                <div className="p-5 sm:p-6">
+                  <h3 className="font-display text-lg font-bold text-civic-800">{t(title)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{t(description)}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -295,21 +286,31 @@ export default function HomePage() {
               <span className="eyebrow">{t('A clear path from idea to action')}</span>
               <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-civic-900 sm:text-4xl">{t('How CivicNexus works')}</h2>
             </div>
-            <div className="grid gap-5 md:grid-cols-3">
-              {([
-                { number: '01', title: 'Raise a concern or idea', description: 'Citizens share a local grievance or propose an initiative with helpful details.', icon: ClipboardCheck },
-                { number: '02', title: 'Review and collaborate', description: 'Panchayat teams review submissions while residents and partners find ways to contribute.', icon: Handshake },
-                { number: '03', title: 'Follow visible progress', description: 'Updates and participation records make next steps easier to understand.', icon: Activity },
-              ] as const).map(({ number, title, description, icon: Icon }) => (
-                <article key={number} className="relative overflow-hidden rounded-2xl border border-slate-200 bg-[#FAFCFE] p-6 sm:p-7">
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-sm font-extrabold tracking-[0.18em] text-leaf-600">{number}</span>
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-civic-700 shadow-sm"><Icon aria-hidden="true" className="h-5 w-5" /></span>
-                  </div>
-                  <h3 className="mt-5 font-display text-lg font-bold text-civic-800">{t(title)}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{t(description)}</p>
-                </article>
-              ))}
+            <div className="grid items-center gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-9">
+              <IllustrationImage
+                src={communityPlanning}
+                alt="Citizens, Panchayat staff and community partners planning local development together"
+                className="aspect-[16/11] w-full rounded-3xl border border-slate-200 object-cover shadow-lg"
+                fallbackIcon={Handshake}
+              />
+              <div className="space-y-3">
+                {([
+                  { number: '01', title: 'Raise a concern or idea', description: 'Citizens share a local grievance or propose an initiative with helpful details.', icon: ClipboardCheck, tone: 'bg-sky-50 text-sky-700' },
+                  { number: '02', title: 'Review and collaborate', description: 'Panchayat teams review submissions while residents and partners find ways to contribute.', icon: Handshake, tone: 'bg-emerald-50 text-emerald-700' },
+                  { number: '03', title: 'Follow visible progress', description: 'Updates and participation records make next steps easier to understand.', icon: Activity, tone: 'bg-violet-50 text-violet-700' },
+                ] as const).map(({ number, title, description, icon: Icon, tone }) => (
+                  <article key={number} className="flex gap-4 rounded-2xl border border-slate-200 bg-[#FAFCFE] p-4 sm:p-5">
+                    <div className="flex shrink-0 flex-col items-center gap-2">
+                      <span className="font-display text-xs font-extrabold tracking-[0.15em] text-leaf-600">{number}</span>
+                      <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${tone}`}><Icon aria-hidden="true" className="h-5 w-5" /></span>
+                    </div>
+                    <div>
+                      <h3 className="font-display text-base font-bold text-civic-800">{t(title)}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-slate-600">{t(description)}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>

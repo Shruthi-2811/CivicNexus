@@ -1,11 +1,13 @@
 
 import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Landmark } from 'lucide-react';
+import { HandHeart, Landmark } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { Alert } from '@/components/ui';
 import type { Role } from '@/types';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import IllustrationImage from '@/components/IllustrationImage';
+import villageCommunity from '@/assets/village-community.svg';
 
 const portalPath: Record<Role, string> = {
   citizen: '/citizen',
@@ -102,7 +104,8 @@ export default function LoginPage() {
       <div className="fixed right-4 top-4 z-50">
         <LanguageSwitcher />
       </div>
-      <div className="hidden w-1/2 flex-col justify-center bg-civic-700 px-14 lg:flex">
+      <div className="relative hidden w-1/2 flex-col justify-center overflow-hidden bg-gradient-to-br from-civic-900 via-civic-700 to-[#168B75] px-14 py-12 lg:flex">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-32 h-96 w-96 rounded-full border border-white/10" />
         <Link to="/" className="flex items-center gap-2.5 text-white">
           <Landmark className="h-8 w-8" />
           <span className="font-display text-2xl font-bold">
@@ -110,14 +113,20 @@ export default function LoginPage() {
           </span>
         </Link>
 
-        <h2 className="mt-10 max-w-md font-display text-3xl font-bold leading-tight text-white">
+        <h2 className="relative mt-10 max-w-md font-display text-3xl font-bold leading-tight text-white">
           Connect People. Resolve Problems. Create Impact.
         </h2>
 
-        <p className="mt-4 max-w-md text-white/70">
+        <p className="relative mt-4 max-w-md text-white/75">
           Sign in to report issues, track grievances, join community
           initiatives or manage your Panchayat / organisation work.
         </p>
+        <IllustrationImage
+          src={villageCommunity}
+          alt="Residents working together to improve their village"
+          className="relative mt-9 aspect-[24/17] w-full max-w-xl rounded-3xl border-4 border-white/20 object-cover shadow-2xl"
+          fallbackIcon={HandHeart}
+        />
       </div>
 
       <div className="flex w-full items-center justify-center bg-[#F5F8FC] px-4 py-16 lg:w-1/2">

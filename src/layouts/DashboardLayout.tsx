@@ -1,7 +1,20 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Bell, LayoutDashboard, LogOut } from 'lucide-react';
-import { Landmark } from 'lucide-react';
+import {
+  Activity,
+  Award,
+  Bell,
+  ClipboardList,
+  HandHeart,
+  Landmark,
+  LayoutDashboard,
+  Lightbulb,
+  LogOut,
+  ShieldCheck,
+  Sprout,
+  UserCircle,
+  UserRoundCog,
+} from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { ROLE_LABELS } from '@/types';
 import { timeAgo } from '@/lib/format';
@@ -185,23 +198,66 @@ export function DashboardLayout({
   );
 }
 
+const pageHeaderVisuals = [
+  { words: ['grievance', 'complaint', 'report'], icon: ClipboardList, color: 'bg-sky-50 text-sky-700' },
+  { words: ['initiative', 'project', 'proposal'], icon: Sprout, color: 'bg-violet-50 text-violet-700' },
+  { words: ['participation', 'volunteer'], icon: HandHeart, color: 'bg-rose-50 text-rose-700' },
+  { words: ['reward', 'recognition'], icon: Award, color: 'bg-amber-50 text-amber-700' },
+  { words: ['notification'], icon: Bell, color: 'bg-sky-50 text-sky-700' },
+  { words: ['profile', 'account'], icon: UserCircle, color: 'bg-cyan-50 text-cyan-700' },
+  { words: ['resolver', 'department'], icon: UserRoundCog, color: 'bg-emerald-50 text-emerald-700' },
+  { words: ['analytics', 'dashboard', 'overview'], icon: Activity, color: 'bg-civic-50 text-civic-700' },
+  { words: ['support', 'offer', 'partner'], icon: HandHeart, color: 'bg-amber-50 text-amber-700' },
+  { words: ['verification', 'verify'], icon: ShieldCheck, color: 'bg-leaf-50 text-leaf-700' },
+  { words: ['community', 'scheme', 'meeting'], icon: Landmark, color: 'bg-teal-50 text-teal-700' },
+] as const;
+
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
+  const normalizedTitle = title.toLowerCase();
+  const visual = pageHeaderVisuals.find(({ words }) => words.some((word) => normalizedTitle.includes(word)));
+  const Icon = visual?.icon ?? Lightbulb;
+  const iconColor = visual?.color ?? 'bg-civic-50 text-civic-700';
+
   return (
     <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <h1 className="font-display text-2xl font-extrabold tracking-tight text-civic-800 sm:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-500">{subtitle}</p>}
+      <div className="flex items-start gap-3.5">
+        <span className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${iconColor}`}>
+          <Icon aria-hidden="true" className="h-5 w-5" />
+        </span>
+        <div>
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-civic-800 sm:text-3xl">{title}</h1>
+          {subtitle && <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-slate-500">{subtitle}</p>}
+        </div>
       </div>
       {action}
     </div>
   );
 }
 
-export function StatCard({ label, value, icon }: { label: string; value: string | number; icon: ReactNode }) {
+const statTones = {
+  blue: 'from-sky-50 to-civic-50 text-civic-700',
+  teal: 'from-cyan-50 to-emerald-50 text-teal-700',
+  green: 'from-leaf-50 to-emerald-50 text-leaf-700',
+  amber: 'from-amber-50 to-orange-50 text-amber-700',
+  violet: 'from-violet-50 to-purple-50 text-violet-700',
+  rose: 'from-rose-50 to-pink-50 text-rose-700',
+} as const;
+
+export function StatCard({
+  label,
+  value,
+  icon,
+  tone = 'blue',
+}: {
+  label: string;
+  value: string | number;
+  icon: ReactNode;
+  tone?: keyof typeof statTones;
+}) {
   return (
     <div className="card card-interactive relative flex min-w-0 items-center gap-4 overflow-hidden p-4 sm:p-5">
       <div className="absolute right-0 top-0 h-20 w-20 -translate-y-1/3 translate-x-1/3 rounded-full bg-leaf-50/80" />
-      <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-civic-50 to-[#e6f4ed] text-civic-700">
+      <div className={`relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${statTones[tone]}`}>
         {icon}
       </div>
       <div className="relative min-w-0">

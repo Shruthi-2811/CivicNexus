@@ -29,6 +29,7 @@ import {
 
 import { formatDateTime } from '@/lib/format';
 import { API_URL } from '@/services/api';
+import CivicCategoryGrid from '@/components/CivicCategoryGrid';
 
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
@@ -533,6 +534,14 @@ export default function ReportGrievancePage() {
         <div className="grid gap-5 sm:grid-cols-2">
 
           <div>
+            <div className="mb-5">
+              <p className="label">Choose a common issue</p>
+              <CivicCategoryGrid
+                selected={category}
+                onSelect={(selectedCategory) => setValue('category', selectedCategory, { shouldValidate: true, shouldDirty: true })}
+              />
+            </div>
+
             <label htmlFor="category" className="label">
               Category
             </label>

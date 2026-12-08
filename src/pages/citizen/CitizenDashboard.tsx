@@ -9,16 +9,22 @@ import {
   HandHeart,
   Lightbulb,
   Landmark,
+  MessageSquarePlus,
 } from 'lucide-react';
-import { PageHeader, StatCard } from '@/layouts/DashboardLayout';
+import { StatCard } from '@/layouts/DashboardLayout';
 import { api } from '@/services/api';
 import { useAuth } from '@/context/AuthContext';
 import { Spinner, EmptyState, StatusBadge } from '@/components/ui';
 import { formatDate } from '@/lib/format';
 import type { Grievance, Initiative, Notification, Participation, RewardTransaction } from '@/types';
+import DashboardHero from '@/components/DashboardHero';
+import CivicCategoryGrid from '@/components/CivicCategoryGrid';
+import citizenParticipation from '@/assets/citizen-participation.svg';
+import { useLanguage } from '@/i18n/LanguageContext';
 
 export default function CitizenDashboard() {
   const { profile } = useAuth();
+  const { t } = useLanguage();
   const [grievances, setGrievances] = useState<Grievance[]>([]);
   const [participations, setParticipations] = useState<Participation[]>([]);
   const [initiatives, setInitiatives] = useState<Initiative[]>([]);
@@ -59,22 +65,47 @@ export default function CitizenDashboard() {
 
   return (
     <div>
-      <PageHeader
-        title={`Welcome back, ${profile?.full_name?.split(' ')[0] ?? 'there'}`}
+      <DashboardHero
+        variant="citizen"
+        eyebrow={t('Citizen dashboard')}
+        title={`${t('Welcome back')}, ${profile?.full_name?.split(' ')[0] ?? 'there'}`}
         subtitle="Here's what's happening with your reports and community initiatives."
-        action={<Link to="/citizen/report" className="btn-primary"><FilePlus2 className="h-4 w-4" />Report an Issue</Link>}
+        image={citizenParticipation}
+        imageAlt="A resident reporting a local issue and taking part in village life"
+        fallbackIcon={HandHeart}
+        actions={(
+          <>
+            <Link to="/citizen/report" className="btn bg-white text-civic-800 shadow-sm hover:bg-civic-50">
+              <FilePlus2 className="h-4 w-4" />{t('Report an Issue')}
+            </Link>
+            <Link to="/citizen/propose" className="btn border border-white/30 bg-white/10 text-white hover:bg-white/20">
+              <MessageSquarePlus className="h-4 w-4" />{t('Propose an Initiative')}
+            </Link>
+          </>
+        )}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-        <StatCard label="Grievances Submitted" value={grievances.length} icon={<ClipboardList className="h-5 w-5" />} />
-        <StatCard label="Pending" value={pending} icon={<Clock className="h-5 w-5" />} />
-        <StatCard label="Resolved" value={resolved} icon={<CheckCircle2 className="h-5 w-5" />} />
-        <StatCard label="Initiatives Proposed" value={myInitiatives.length} icon={<Lightbulb className="h-5 w-5" />} />
-        <StatCard label="Initiatives Joined" value={participations.length} icon={<HandHeart className="h-5 w-5" />} />
-        <StatCard label="Contribution Points" value={points} icon={<Award className="h-5 w-5" />} />
+        <StatCard label="Grievances Submitted" value={grievances.length} tone="blue" icon={<ClipboardList className="h-5 w-5" />} />
+        <StatCard label="Pending" value={pending} tone="amber" icon={<Clock className="h-5 w-5" />} />
+        <StatCard label="Resolved" value={resolved} tone="green" icon={<CheckCircle2 className="h-5 w-5" />} />
+        <StatCard label="Initiatives Proposed" value={myInitiatives.length} tone="violet" icon={<Lightbulb className="h-5 w-5" />} />
+        <StatCard label="Initiatives Joined" value={participations.length} tone="teal" icon={<HandHeart className="h-5 w-5" />} />
+        <StatCard label="Contribution Points" value={points} tone="amber" icon={<Award className="h-5 w-5" />} />
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <section className="card p-5 sm:p-6 lg:col-span-2" aria-labelledby="quick-category-title">
+          <div className="mb-4 flex items-end justify-between gap-3">
+            <div>
+              <h2 id="quick-category-title" className="font-display text-lg font-bold text-civic-800">{t('Common issue categories')}</h2>
+              <p className="mt-1 text-sm text-slate-500">{t('Choose a category to start a report.')}</p>
+            </div>
+            <Link to="/citizen/report" className="hidden text-sm font-semibold text-civic-600 hover:underline sm:block">{t('Report an Issue')}</Link>
+          </div>
+          <CivicCategoryGrid />
+        </section>
+
         <Link to="/citizen/community" className="card flex items-center gap-4 p-5 transition-shadow hover:shadow-sm lg:col-span-2">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-civic-50 text-civic-600"><Landmark className="h-5 w-5" /></span>
           <span>
@@ -98,15 +129,30 @@ export default function CitizenDashboard() {
             </div>
           ) : (
             <div className="mt-4 divide-y divide-slate-100">
-              {grievances.slice(0, 4).map((g) => (
-                <Link key={g.id} to={`/citizen/grievances/${g.id}`} className="flex items-center justify-between gap-4 py-3 hover:bg-slate-50/60">
-                  <div>
-                    <p className="text-sm font-medium text-slate-700">{g.title}</p>
-                    <p className="mt-0.5 text-xs text-slate-400">{g.complaint_id} · {formatDate(g.created_at)}</p>
-                  </div>
-                  <StatusBadge status={g.status} />
-                </Link>
-              ))}
+              {grievances.slice(0, 4).map((g) => {
+                const recentSteps = Array.isArray(g.status_history) ? g.status_history.slice(-3) : [];
+                return (
+                  <Link key={g.id} to={`/citizen/grievances/${g.id}`} className="block rounded-xl py-3 transition hover:bg-slate-50/80">
+                    <div className="flex items-center justify-between gap-4">
+                      <div>
+                        <p className="text-sm font-semibold text-slate-700">{g.title}</p>
+                        <p className="mt-0.5 text-xs text-slate-400">{g.complaint_id} · {formatDate(g.created_at)}</p>
+                      </div>
+                      <StatusBadge status={g.status} />
+                    </div>
+                    {recentSteps.length > 0 && (
+                      <ol aria-label={`Recent status updates for ${g.complaint_id}`} className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+                        {recentSteps.map((step, index) => (
+                          <li key={`${step.status}-${step.at}`} className="flex items-center gap-1.5 text-[11px] text-slate-500">
+                            <span className={`h-2 w-2 rounded-full ${index === recentSteps.length - 1 ? 'bg-leaf-500' : 'bg-civic-300'}`} />
+                            {step.status}
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </Link>
+                );
+              })}
             </div>
           )}
         </div>

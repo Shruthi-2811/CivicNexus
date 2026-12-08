@@ -22,8 +22,22 @@ export function EmptyState({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50/60 px-6 py-14 text-center">
-      {icon && <div className="mb-3 text-civic-300">{icon}</div>}
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-gradient-to-b from-white to-slate-50/80 px-6 py-10 text-center">
+      <div className="relative mb-4 flex h-24 w-36 items-center justify-center">
+        <div className="absolute inset-x-1 bottom-2 h-14 rounded-[50%] bg-gradient-to-r from-sky-100 via-emerald-100 to-leaf-100" />
+        <svg aria-hidden="true" viewBox="0 0 144 72" className="absolute bottom-1 h-16 w-36">
+          <path d="M5 57c23-23 42-24 64-7 21-22 44-23 70-4v20H5V57Z" fill="#9CCFA5" />
+          <path d="M24 49h32v22H24z" fill="#FFF9EC" />
+          <path d="m19 51 21-18 21 18H19Z" fill="#D57B56" />
+          <path d="M34 57h9v14h-9z" fill="#C8935D" />
+          <circle cx="112" cy="21" r="10" fill="#F2A541" fillOpacity=".75" />
+        </svg>
+        {icon && (
+          <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl border border-white bg-white/90 text-civic-600 shadow-md">
+            {icon}
+          </div>
+        )}
+      </div>
       <p className="font-display text-lg font-semibold text-slate-700">{title}</p>
       {description && <p className="mt-1 max-w-md text-sm text-slate-500">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
@@ -93,6 +107,10 @@ export function Modal({
 }
 
 const badgeTones: Record<string, string> = {
+  Critical: 'bg-berry-100 text-berry-600 border-berry-100',
+  High: 'bg-orange-100 text-orange-700 border-orange-200',
+  Medium: 'bg-sun-100 text-sun-600 border-sun-100',
+  Low: 'bg-leaf-50 text-leaf-700 border-leaf-100',
   Submitted: 'bg-civic-50 text-civic-600 border-civic-100',
   'Pending Approval': 'bg-sun-50 text-sun-600 border-sun-100',
   'Under Review': 'bg-sun-50 text-sun-600 border-sun-100',

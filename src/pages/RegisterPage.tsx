@@ -10,6 +10,8 @@ import { Alert } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { AI_DISCLAIMER } from '@/types';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
+import IllustrationImage from '@/components/IllustrationImage';
+import ngoVolunteers from '@/assets/ngo-volunteers.svg';
 
 const portalPath = {
   citizen: '/citizen',
@@ -170,6 +172,12 @@ export default function RegisterPage() {
             or request an official / organisation account. Verification access
             follows the environment role-verification setting.
           </p>
+
+          <IllustrationImage
+            src={ngoVolunteers}
+            alt="Community volunteers collaborating on a village development project"
+            className="mt-5 aspect-[16/7] w-full rounded-2xl border border-slate-100 object-cover"
+          />
 
           {/* Error message */}
           {serverError && (

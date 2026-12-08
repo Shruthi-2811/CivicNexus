@@ -133,11 +133,14 @@ export default function GrievanceDetailsPage() {
           )}
 
           <div className="card p-6">
-            <h2 className="font-display text-lg font-bold text-civic-700">Status history</h2>
-            <ol className="mt-4 space-y-4">
+            <h2 className="flex items-center gap-2 font-display text-lg font-bold text-civic-700">
+              <RefreshCw className="h-5 w-5 text-civic-500" />
+              Status history
+            </h2>
+            <ol className="relative mt-5 space-y-0 before:absolute before:bottom-1 before:left-[5px] before:top-1 before:w-0.5 before:bg-slate-100">
               {history.map((h, i) => (
-                <li key={i} className="relative pl-6">
-                  <span className={`absolute left-0 top-1 h-2.5 w-2.5 rounded-full ${i === history.length - 1 ? 'bg-civic-600' : 'bg-slate-300'}`} />
+                <li key={i} className="relative pb-5 pl-7 last:pb-0">
+                  <span className={`absolute left-0 top-1 h-3 w-3 rounded-full ring-4 ring-white ${i === history.length - 1 ? 'bg-leaf-500' : 'bg-civic-300'}`} />
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-sm font-semibold text-slate-700">{h.status}</p>
                     <span className="text-xs text-slate-400">{formatDateTime(h.at)}</span>
