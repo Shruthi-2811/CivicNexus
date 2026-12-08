@@ -1,0 +1,485 @@
+{
+  "collections": {
+    "users": [
+      {
+        "name": "SHRUTHI B",
+        "email": "sit24it031@sairamtap.edu.in",
+        "phone": "",
+        "password": "$2b$12$cyrXE.orfc4gZOG5YBBVHuAILVOhlxLw1tfsCVji2YJbyCbmIIghG",
+        "role": "citizen",
+        "village": "Mallaiyambakkam",
+        "panchayat": "Kunnathur",
+        "district": "Kancheepuram",
+        "state": "TAMIL NADU",
+        "designation": "",
+        "organisationName": "",
+        "organisationType": "",
+        "verification_status": "verified",
+        "createdAt": "2026-12-05T06:55:07.062Z",
+        "_id": "6b13b54befee26bba200c315"
+      },
+      {
+        "name": "Anitha",
+        "email": "anitha123@gamil.com",
+        "phone": null,
+        "password": "$2b$12$b6GP2BYfW9.gCV.MewYouuyVhWJ65uWbOPrJGKYSQfak8eMkW7PJu",
+        "role": "panchayat_official",
+        "village": "Mallaiyambakkam",
+        "panchayat": "Kunnathur",
+        "district": "THIRUVALLUR",
+        "state": "TAMIL NADU",
+        "designation": "Secretary",
+        "organisationName": "",
+        "organisationType": "",
+        "verification_status": "pending",
+        "createdAt": "2026-12-05T06:59:02.128Z",
+        "_id": "6b13b636efee26bba200c316",
+        "updatedAt": "2026-12-07T06:18:12.037Z"
+      },
+      {
+        "name": "Dharshini",
+        "email": "dhar2311@gamil.com",
+        "phone": "",
+        "password": "$2b$12$V2s3jRR6HCKzF2.mECuOveQ5/MJlhbQ3gxZnh1r9hP57a0625UUnO",
+        "role": "ngo",
+        "village": "Mallaiyambakkam",
+        "panchayat": "Kunnathur",
+        "district": "Kancheepuram",
+        "state": "Tamil Nadu",
+        "designation": "",
+        "organisationName": "ABC",
+        "organisationType": "NGO",
+        "verification_status": "pending",
+        "createdAt": "2026-12-05T07:00:39.778Z",
+        "_id": "6b13b697efee26bba200c317"
+      },
+      {
+        "name": "Anitha",
+        "email": "anitha123@gmail.com",
+        "phone": "",
+        "password": "$2b$12$OkjrrBODd..G./GDNVG7SeAA2EPwFI3/XNmS9s0LTBrsgverKAHva",
+        "role": "panchayat_official",
+        "village": "Mallaiyambakkam",
+        "panchayat": "Kunnathur",
+        "district": "THIRUVALLUR",
+        "state": "TAMIL NADU",
+        "designation": "Secretary",
+        "organisationName": "",
+        "organisationType": "",
+        "verification_status": "verified",
+        "createdAt": "2026-12-07T05:14:55.693Z",
+        "_id": "6b1640cfe782fd076e4c4bc3"
+      }
+    ],
+    "grievances": [
+      {
+        "id": "010c6b42-5ef9-45a7-b332-c325c899b2c0",
+        "complaint_id": "CN-1796616590860",
+        "citizen_id": "6b13b54befee26bba200c315",
+        "title": "Garbage not Collected regularly",
+        "description": "Household waste and street garbage have not been collected regularly in our area for the past [insert number, e.g., 10 days / 2 weeks]. As a result, garbage is overflowing onto the roadside, creating foul odors, attracting stray animals, and posing a health and hygiene hazard for residents. Please arrange for immediate clearance and restore regular collection schedules.",
+        "category": "Waste Management",
+        "suggested_category": "Roads",
+        "priority_suggestion": "medium",
+        "village": "Mallaiyambakkam",
+        "ward": "4",
+        "location": "Near the main bus stop",
+        "latitude": null,
+        "longitude": null,
+        "image_url": null,
+        "is_anonymous": false,
+        "severity": "Medium",
+        "peopleAffected": 0,
+        "healthSafetyImpact": 0,
+        "vulnerablePopulationImpact": 0,
+        "recurrenceCount": 0,
+        "assigned_to": null,
+        "department": null,
+        "status": "Submitted",
+        "official_remarks": null,
+        "resolution_evidence_url": null,
+        "resolution_description": null,
+        "feedback_rating": null,
+        "feedback_comment": null,
+        "status_history": [
+          {
+            "status": "Submitted",
+            "at": "2026-12-07T04:09:50.856Z",
+            "by": "SHRUTHI B"
+          }
+        ],
+        "created_at": "2026-12-07T04:09:50.856Z",
+        "updated_at": "2026-12-07T04:09:50.856Z",
+        "priorityScore": 14,
+        "priorityLevel": "Low",
+        "priorityBreakdown": {
+          "severity": 55,
+          "peopleAffected": 0,
+          "healthSafetyImpact": 0,
+          "durationUnresolved": 3.472222222222222e-7,
+          "vulnerablePopulationImpact": 0,
+          "recurrence": 0
+        },
+        "priorityWeights": {
+          "severity": 25,
+          "peopleAffected": 20,
+          "healthSafetyImpact": 20,
+          "durationUnresolved": 15,
+          "vulnerablePopulationImpact": 10,
+          "recurrence": 10
+        },
+        "priorityThresholds": {
+          "critical": 80,
+          "high": 60,
+          "medium": 35
+        },
+        "reasons": [],
+        "priorityReasons": [],
+        "_id": "6b16318eb5c99a6b721fcda9"
+      },
+      {
+        "id": "7cb94535-7b33-45c1-a961-032e2751c9dd",
+        "complaint_id": "CN-1796617008132",
+        "citizen_id": "6b13b54befee26bba200c315",
+        "title": "Garbage not Collected regularly",
+        "description": "Household waste and street garbage have not been collected regularly in our area for the past [insert number, e.g., 10 days / 2 weeks]. As a result, garbage is overflowing onto the roadside, creating foul odors, attracting stray animals, and posing a health and hygiene hazard for residents. Please arrange for immediate clearance and restore regular collection schedules.",
+        "category": "Waste Management",
+        "suggested_category": "Roads",
+        "priority_suggestion": "medium",
+        "village": "Mallaiyambakkam",
+        "ward": "4",
+        "location": "Near the main bus stop",
+        "latitude": 12.961443576863683,
+        "longitude": 80.05750849801113,
+        "image_url": null,
+        "is_anonymous": false,
+        "severity": "Medium",
+        "peopleAffected": 0,
+        "healthSafetyImpact": 0,
+        "vulnerablePopulationImpact": 0,
+        "recurrenceCount": 0,
+        "assigned_to": null,
+        "department": null,
+        "status": "Withdrawn",
+        "official_remarks": null,
+        "resolution_evidence_url": null,
+        "resolution_description": null,
+        "feedback_rating": null,
+        "feedback_comment": null,
+        "status_history": [
+          {
+            "status": "Submitted",
+            "at": "2026-12-07T04:16:48.132Z",
+            "by": "SHRUTHI B"
+          },
+          {
+            "status": "Withdrawn",
+            "at": "2026-12-07T04:56:54.911Z",
+            "by": "SHRUTHI B",
+            "note": "Withdrawn by citizen."
+          }
+        ],
+        "created_at": "2026-12-07T04:16:48.132Z",
+        "updated_at": "2026-12-07T04:56:54.911Z",
+        "priorityScore": 14,
+        "priorityLevel": "Low",
+        "priorityBreakdown": {
+          "severity": 55,
+          "peopleAffected": 0,
+          "healthSafetyImpact": 0,
+          "durationUnresolved": 5.787037037037037e-8,
+          "vulnerablePopulationImpact": 0,
+          "recurrence": 0
+        },
+        "priorityWeights": {
+          "severity": 25,
+          "peopleAffected": 20,
+          "healthSafetyImpact": 20,
+          "durationUnresolved": 15,
+          "vulnerablePopulationImpact": 10,
+          "recurrence": 10
+        },
+        "priorityThresholds": {
+          "critical": 80,
+          "high": 60,
+          "medium": 35
+        },
+        "reasons": [],
+        "priorityReasons": [],
+        "_id": "6b163330cf45a5f612ba9676",
+        "withdrawn_at": "2026-12-07T04:56:54.911Z"
+      }
+    ],
+    "resolvers": [],
+    "participations": [],
+    "rewards": [],
+    "notifications": [
+      {
+        "id": "e084fe3c-c822-4993-b67a-314a228bc59f",
+        "recipient_id": "6b13b54befee26bba200c315",
+        "title": "Grievance submitted",
+        "message": "Your complaint \"Garbage not Collected regularly\" has been submitted and is now awaiting Panchayat review.",
+        "notification_type": "grievance_submitted",
+        "related_item_id": "010c6b42-5ef9-45a7-b332-c325c899b2c0",
+        "is_read": true,
+        "created_at": "2026-12-07T04:09:50.856Z",
+        "_id": "6b16318eb5c99a6b721fcdaa",
+        "updated_at": "2026-12-07T04:48:50.056Z"
+      },
+      {
+        "id": "ee805c8e-3889-4b1f-8fe0-93dd754b9c27",
+        "recipient_id": "6b13b54befee26bba200c315",
+        "title": "Grievance submitted",
+        "message": "Your complaint \"Garbage not Collected regularly\" has been submitted and is now awaiting Panchayat review.",
+        "notification_type": "grievance_submitted",
+        "related_item_id": "7cb94535-7b33-45c1-a961-032e2751c9dd",
+        "is_read": true,
+        "created_at": "2026-12-07T04:16:48.132Z",
+        "_id": "6b163330cf45a5f612ba9677",
+        "updated_at": "2026-12-07T04:48:50.056Z"
+      },
+      {
+        "id": "3db05603-4348-4ed8-b868-57e58f0e9b28",
+        "recipient_id": "6b1640cfe782fd076e4c4bc3",
+        "userId": "6b1640cfe782fd076e4c4bc3",
+        "title": "New village initiative proposal",
+        "message": "A citizen proposed \"Village Digital Literacy & Evening Study Center\" for Panchayat review.",
+        "notification_type": "initiative_submitted",
+        "related_item_id": "af8584cf-bbe2-4e2a-aafd-6a1bfe31ea61",
+        "is_read": false,
+        "created_at": "2026-12-07T06:01:08.932Z",
+        "_id": "6b164ba4f7149d7cb5bd7d80"
+      },
+      {
+        "id": "0dd2ce18-0daa-49b6-aa23-64ddfbaca5e5",
+        "recipient_id": "6b1640cfe782fd076e4c4bc3",
+        "userId": "6b1640cfe782fd076e4c4bc3",
+        "title": "New village initiative proposal",
+        "message": "A citizen proposed \"Village Digital Literacy & Evening Study Center\" for Panchayat review.",
+        "notification_type": "initiative_submitted",
+        "related_item_id": "8bcbd629-dc56-4319-9dbf-0b422a4e1611",
+        "is_read": false,
+        "created_at": "2026-12-07T06:02:27.003Z",
+        "_id": "6b164bf3f7149d7cb5bd7d82"
+      },
+      {
+        "id": "0d35e93a-3d30-4bf8-ba83-5b29ac5f7c7f",
+        "recipient_id": "6b1640cfe782fd076e4c4bc3",
+        "userId": "6b1640cfe782fd076e4c4bc3",
+        "title": "New village initiative proposal",
+        "message": "A citizen proposed \"Village Digital Literacy & Evening Study Center\" for Panchayat review.",
+        "notification_type": "initiative_submitted",
+        "related_item_id": "7d9da7ea-b119-402f-b9b5-9bc266b00be0",
+        "is_read": false,
+        "created_at": "2026-12-07T06:10:24.286Z",
+        "_id": "6b164dd0dad1b21be6df6f28"
+      }
+    ],
+    "initiatives": [
+      {
+        "proposed_by": "6b13b54befee26bba200c315",
+        "title": "Village Digital Literacy & Evening Study Center",
+        "problem_statement": "Convert an unused room in the Panchayat community hall into a free evening study and digital literacy center equipped with desktop computers, high-speed broadband, and reference books.",
+        "proposed_solution": "Convert an unused room in the Panchayat community hall into a free evening study and digital literacy center equipped with desktop computers, high-speed broadband, and reference books.",
+        "description": "Set up 5 refurbished desktop computers, Wi-Fi connectivity, and study tables in the community hall. The center will stay open from 5:00 PM to 8:30 PM on weekdays, with college student volunteers mentoring school children in basic computer skills, online scholarship applications, and exam preparation.",
+        "expected_benefits": "Improved academic performance among village students, practical computer literacy for youth and women, and easier local access to online government services.",
+        "category": "Education",
+        "village": "Mallaiyambakkam",
+        "ward": "3",
+        "beneficiaries": "About 150 school and college students",
+        "resource_requirements": "5 desktop computers, broadband router, 10 study tables and chairs, 6 student volunteers",
+        "estimated_budget": "₹60,000",
+        "required_skills": "Basic IT setup, teaching, mentoring",
+        "expected_timeline": "6 weeks",
+        "image_url": null,
+        "approval_history": [
+          {
+            "status": "Submitted",
+            "at": "2026-12-07T06:01:08.932Z",
+            "by": "SHRUTHI B"
+          }
+        ],
+        "id": "af8584cf-bbe2-4e2a-aafd-6a1bfe31ea61",
+        "created_at": "2026-12-07T06:01:08.932Z",
+        "status": "Submitted",
+        "initiative_id": "INI-1796623268933",
+        "implementation_updates": [],
+        "updated_at": "2026-12-07T06:01:08.932Z",
+        "createdAt": "2026-12-07T06:01:08.932Z",
+        "updatedAt": "2026-12-07T06:01:08.932Z",
+        "_id": "6b164ba4f7149d7cb5bd7d81"
+      },
+      {
+        "proposed_by": "6b13b54befee26bba200c315",
+        "title": "Village Digital Literacy & Evening Study Center",
+        "problem_statement": "Students in Mallaiyambakkam lack access to computers, reliable internet, and a quiet study space after school hours, making it difficult to prepare for competitive exams or learn basic digital skills.",
+        "proposed_solution": "Convert an unused room in the Panchayat community hall into a free evening study and digital literacy center equipped with desktop computers, high-speed broadband, and reference books.",
+        "description": "Set up 5 refurbished desktop computers, Wi-Fi connectivity, and study tables in the community hall. The center will stay open from 5:00 PM to 8:30 PM on weekdays, with college student volunteers mentoring school children in basic computer skills, online scholarship applications, and exam preparation.",
+        "expected_benefits": "Improved academic performance among village students, practical computer literacy for youth and women, and easier local access to online government services.",
+        "category": "Education",
+        "village": "Mallaiyambakkam",
+        "ward": "3",
+        "beneficiaries": "About 150 school and college students",
+        "resource_requirements": "5 desktop computers, broadband router, 10 study tables and chairs, 6 student volunteers",
+        "estimated_budget": "₹60,000",
+        "required_skills": "Basic IT setup, teaching, mentoring",
+        "expected_timeline": "6 weeks",
+        "image_url": null,
+        "approval_history": [
+          {
+            "status": "Submitted",
+            "at": "2026-12-07T06:02:27.003Z",
+            "by": "SHRUTHI B"
+          }
+        ],
+        "id": "8bcbd629-dc56-4319-9dbf-0b422a4e1611",
+        "created_at": "2026-12-07T06:02:27.003Z",
+        "status": "Submitted",
+        "initiative_id": "INI-1796623347003",
+        "implementation_updates": [],
+        "updated_at": "2026-12-07T06:41:08.304Z",
+        "createdAt": "2026-12-07T06:02:27.003Z",
+        "updatedAt": "2026-12-07T06:41:08.304Z",
+        "_id": "6b164bf3f7149d7cb5bd7d83",
+        "deleted": true,
+        "deleted_at": "2026-12-07T06:41:08.304Z",
+        "deleted_by": "6b13b54befee26bba200c315",
+        "deletedAt": "2026-12-07T06:41:08.304Z",
+        "deletedBy": "6b13b54befee26bba200c315",
+        "deletion_history": [
+          {
+            "status": "Deleted",
+            "at": "2026-12-07T06:41:08.304Z",
+            "by": "SHRUTHI B",
+            "note": "Deleted from the citizen account."
+          }
+        ]
+      },
+      {
+        "title": "Village Digital Literacy & Evening Study Center",
+        "problem_statement": "Students in Mallaiyambakkam lack access to computers, reliable internet, and a quiet study space after school hours, making it difficult to prepare for competitive exams or learn basic digital skills.",
+        "proposed_solution": "Convert an unused room in the Panchayat community hall into a free evening study and digital literacy center equipped with desktop computers, high-speed broadband, and reference books.",
+        "description": "Set up 5 refurbished desktop computers, Wi-Fi connectivity, and study tables in the community hall. The center will stay open from 5:00 PM to 8:30 PM on weekdays, with college student volunteers mentoring school children in basic computer skills, online scholarship applications, and exam preparation.",
+        "expected_benefits": "Improved academic performance among village students, practical computer literacy for youth and women, and easier local access to online government services.",
+        "village": "Mallaiyambakkam",
+        "beneficiaries": "About 150 school and college students",
+        "resource_requirements": "5 desktop computers, broadband router, 10 study tables and chairs, 6 student volunteers",
+        "expected_timeline": "6 weeks",
+        "ward": "3",
+        "estimated_budget": "₹60,000",
+        "required_skills": "Basic IT setup, teaching, mentoring",
+        "category": "Education",
+        "image_url": null,
+        "id": "7d9da7ea-b119-402f-b9b5-9bc266b00be0",
+        "initiative_id": "INI-7946d79b-1d64-40cb-b0d9-d6690e18d55a",
+        "proposed_by": "6b13b54befee26bba200c315",
+        "status": "Withdrawn",
+        "rejection_reason": null,
+        "panchayat_comments": null,
+        "coordinator": null,
+        "approval_history": [
+          {
+            "status": "Pending Approval",
+            "at": "2026-12-07T06:10:24.286Z",
+            "by": "SHRUTHI B"
+          },
+          {
+            "status": "Withdrawn",
+            "at": "2026-12-07T06:14:53.714Z",
+            "by": "SHRUTHI B",
+            "note": "Withdrawn by citizen."
+          }
+        ],
+        "implementation_updates": [],
+        "created_at": "2026-12-07T06:10:24.286Z",
+        "updated_at": "2026-12-07T06:41:04.007Z",
+        "createdAt": "2026-12-07T06:10:24.286Z",
+        "updatedAt": "2026-12-07T06:41:04.007Z",
+        "_id": "6b164dd0dad1b21be6df6f27",
+        "withdrawn_at": "2026-12-07T06:14:53.714Z",
+        "deleted": true,
+        "deleted_at": "2026-12-07T06:41:04.007Z",
+        "deleted_by": "6b13b54befee26bba200c315",
+        "deletedAt": "2026-12-07T06:41:04.007Z",
+        "deletedBy": "6b13b54befee26bba200c315",
+        "deletion_history": [
+          {
+            "status": "Deleted",
+            "at": "2026-12-07T06:41:04.007Z",
+            "by": "SHRUTHI B",
+            "note": "Deleted from the citizen account."
+          }
+        ]
+      }
+    ],
+    "reward_transactions": [],
+    "status_history": [
+      {
+        "grievanceId": "7cb94535-7b33-45c1-a961-032e2751c9dd",
+        "previousStatus": "Submitted",
+        "newStatus": "Withdrawn",
+        "changedBy": "6b13b54befee26bba200c315",
+        "note": "Withdrawn by citizen.",
+        "createdAt": "2026-12-07T04:56:54.911Z",
+        "_id": "6b163c960d8c4254ca55d26c"
+      }
+    ],
+    "audit_logs": [
+      {
+        "id": "c9c04321-662c-418d-9c3c-b5955516a84b",
+        "actorId": "6b13b54befee26bba200c315",
+        "action": "GRIEVANCE_WITHDRAWN",
+        "entityType": "grievance",
+        "entityId": "7cb94535-7b33-45c1-a961-032e2751c9dd",
+        "previousValue": {
+          "status": "Submitted"
+        },
+        "newValue": {
+          "status": "Withdrawn"
+        },
+        "reason": "Withdrawn by citizen.",
+        "createdAt": "2026-12-07T04:56:54.911Z",
+        "_id": "6b163c960d8c4254ca55d26d"
+      },
+      {
+        "id": "9c441ffd-4b54-47a6-ad0e-b136eab3825b",
+        "actorId": "6b13b54befee26bba200c315",
+        "action": "INITIATIVE_DELETED",
+        "entityType": "initiative",
+        "entityId": "7d9da7ea-b119-402f-b9b5-9bc266b00be0",
+        "previousValue": {
+          "status": "Withdrawn",
+          "deleted": false
+        },
+        "newValue": {
+          "status": "Withdrawn",
+          "deleted": true
+        },
+        "reason": "Citizen deleted a pending proposal.",
+        "createdAt": "2026-12-07T06:41:04.007Z",
+        "_id": "6b1655003dedf214e073939d"
+      },
+      {
+        "id": "a2d9dcd2-752a-40b0-b325-088be0c94865",
+        "actorId": "6b13b54befee26bba200c315",
+        "action": "INITIATIVE_DELETED",
+        "entityType": "initiative",
+        "entityId": "8bcbd629-dc56-4319-9dbf-0b422a4e1611",
+        "previousValue": {
+          "status": "Submitted",
+          "deleted": false
+        },
+        "newValue": {
+          "status": "Submitted",
+          "deleted": true
+        },
+        "reason": "Citizen deleted a pending proposal.",
+        "createdAt": "2026-12-07T06:41:08.304Z",
+        "_id": "6b1655043dedf214e073939e"
+      }
+    ],
+    "schemes": [],
+    "gram_sabha_meetings": [],
+    "support_offers": []
+  }
+}

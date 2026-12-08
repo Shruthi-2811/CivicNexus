@@ -1,0 +1,13 @@
+import express from 'express';
+import { verifyToken, allowRoles, requireVerifiedAccount } from '../middleware/authMiddleware.js';
+import { listInitiatives, getInitiative, createInitiative, withdrawInitiative, softDeleteInitiative, updateInitiativeStatus, joinInitiative } from '../controllers/initiativeController.js';
+const router = express.Router();
+router.use(verifyToken);
+router.get('/', allowRoles('citizen', 'panchayat_official', 'ngo', 'admin'), listInitiatives);
+router.get('/:id', allowRoles('citizen', 'panchayat_official', 'ngo', 'admin'), getInitiative);
+router.post('/', allowRoles('citizen'), requireVerifiedAccount, createInitiative);
+router.post('/:id/withdraw', allowRoles('citizen'), requireVerifiedAccount, withdrawInitiative);
+router.delete('/:id', allowRoles('citizen'), requireVerifiedAccount, softDeleteInitiative);
+router.patch('/:id/status', allowRoles('panchayat_official'), requireVerifiedAccount, updateInitiativeStatus);
+router.post('/:id/participate', allowRoles('citizen'), requireVerifiedAccount, joinInitiative);
+export default router;

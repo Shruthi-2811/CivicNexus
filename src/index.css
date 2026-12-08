@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+html[lang='ta'] body {
+  font-family: 'Noto Sans Tamil', Latha, sans-serif;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+body {
+  @apply bg-[#F5F8FC] font-body text-slate-800 antialiased;
+  line-height: 1.5;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-civic-700 text-white hover:bg-civic-600;
+  }
+  .btn-secondary {
+    @apply btn border border-civic-200 bg-white text-civic-700 hover:bg-civic-50;
+  }
+  .btn-success {
+    @apply btn bg-leaf-500 text-white hover:bg-leaf-600;
+  }
+  .btn-danger {
+    @apply btn bg-berry-500 text-white hover:bg-berry-600;
+  }
+  .btn-danger-outline {
+    @apply btn border border-berry-100 bg-white text-berry-600;
+  }
+  .btn-danger-outline:hover {
+    background-color: rgba(217, 83, 79, 0.08);
+  }
+  .btn-ghost {
+    @apply btn text-civic-700 hover:bg-civic-50;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-civic-500 focus:outline-none focus:ring-2 focus:ring-civic-100 disabled:bg-slate-50;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+  .field-error {
+    @apply mt-1 text-xs font-medium text-berry-500;
+  }
+  .table-base {
+    @apply w-full text-left text-sm;
+  }
+  .table-base thead {
+    @apply bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .table-base th {
+    @apply px-4 py-3;
+  }
+  .table-base td {
+    @apply border-t border-slate-100 px-4 py-3 align-middle;
+  }
+  .section-heading {
+    @apply font-display text-3xl font-bold leading-tight tracking-tight text-civic-700 sm:text-4xl;
+  }
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.2em] text-civic-500;
+  }
+}

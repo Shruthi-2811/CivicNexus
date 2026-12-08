@@ -1,0 +1,10 @@
+import express from 'express';
+import { verifyToken, allowRoles, requireVerifiedAccount } from '../middleware/authMiddleware.js';
+import { listResolvers, createResolver, getRecommendations, assignResolver } from '../controllers/resolverController.js';
+const router = express.Router();
+router.use(verifyToken);
+router.get('/', allowRoles('panchayat_official', 'ngo', 'citizen'), listResolvers);
+router.post('/', allowRoles('panchayat_official'), requireVerifiedAccount, createResolver);
+router.get('/recommendations/:grievanceId', allowRoles('panchayat_official'), requireVerifiedAccount, getRecommendations);
+router.post('/assign', allowRoles('panchayat_official'), requireVerifiedAccount, assignResolver);
+export default router;

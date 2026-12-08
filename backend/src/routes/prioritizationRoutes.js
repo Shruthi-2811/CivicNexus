@@ -1,0 +1,10 @@
+import express from 'express';
+import { verifyToken, allowRoles, requireVerifiedAccount } from '../middleware/authMiddleware.js';
+import { listPriorities, getPriority, recalculatePriority, overridePriority } from '../controllers/prioritizationController.js';
+const router = express.Router();
+router.use(verifyToken, requireVerifiedAccount);
+router.get('/', allowRoles('panchayat_official'), listPriorities);
+router.get('/:grievanceId', allowRoles('panchayat_official'), getPriority);
+router.post('/:grievanceId/recalculate', allowRoles('panchayat_official'), recalculatePriority);
+router.patch('/:grievanceId/override', allowRoles('panchayat_official'), overridePriority);
+export default router;

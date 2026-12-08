@@ -1,0 +1,10 @@
+import express from 'express';
+import { verifyToken, allowRoles, requireVerifiedAccount } from '../middleware/authMiddleware.js';
+import { overview, trends, recurringIssues, preventiveRecommendations } from '../controllers/predictionController.js';
+const router = express.Router();
+router.use(verifyToken, requireVerifiedAccount, allowRoles('panchayat_official'));
+router.get('/overview', overview);
+router.get('/trends', trends);
+router.get('/recurring-issues', recurringIssues);
+router.get('/preventive-recommendations', preventiveRecommendations);
+export default router;
